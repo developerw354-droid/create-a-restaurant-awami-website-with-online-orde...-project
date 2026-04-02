@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Awami Restaurant - Online Ordering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+<section id="landing" class="max-w-4xl w-full bg-white rounded-2xl shadow-xl p-6 md:p-10 flex flex-col md:flex-row gap-6">
+  <div class="md:w-1/2 flex flex-col gap-4">
+    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6f3f59f533b1f7a9f33f5dbee9a8b0b0" alt="Awami Restaurant dishes" class="rounded-xl object-cover h-44 w-full shadow-sm">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-800">Awami Restaurant</h1>
+      <p class="text-sm text-gray-500 mt-1">Authentic home-style flavors for every palate. Freshly prepared and delivered hot to your door.</p>
+    </div>
+    <div class="flex items-center gap-4 text-sm text-gray-600 mt-3">
+      <div class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-500" viewBox="0 0 20 20" fill="currentColor"><path d="M10 3a1 1 0 01.894.553l1.618 3.236 3.577.52a1 1 0 01.554 1.706l-2.588 2.52.611 3.565a1 1 0 01-1.45 1.054L10 14.347l-3.716 1.907a1 1 0 01-1.45-1.054l.611-3.565L2.957 8.015a1 1 0 01.554-1.706l3.577-.52L8.946 3.553A1 1 0 0110 3z"/></svg>
+        <span>4.7 · 1.8k reviews</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v3a1 1 0 00.293.707l2 2a1 1 0 001.414-1.414L11 9.586V7z" clip-rule="evenodd"/></svg>
+        <span>Opens 11:00 AM</span>
+      </div>
+    </div>
+    <div class="mt-4 text-sm text-gray-600 space-y-2">
+      <p><strong>Address:</strong> 23 Liberty Lane, City Center</p>
+      <p><strong>Delivery:</strong> 30–45 mins · Free over $25</p>
+    </div>
+    <div class="mt-4">
+      <a href="#" onclick="document.getElementById('checkoutBtn').scrollIntoView({behavior:'smooth'})" class="inline-block px-4 py-2 bg-amber-500 text-white rounded-md shadow hover:bg-amber-600 text-sm">View Menu & Order</a>
+    </div>
+  </div>
+
+  <div class="md:w-1/2 bg-gray-50 rounded-xl p-4 md:p-6 flex flex-col" aria-labelledby="order-heading">
+    <div class="flex items-center justify-between mb-3">
+      <h2 id="order-heading" class="text-lg font-semibold text-gray-800">Order Online</h2>
+      <span class="text-sm text-gray-500">Secure payments · Contactless delivery</span>
+    </div>
+
+    <div id="menuList" class="flex-1 overflow-auto space-y-3 pr-2">
+      <!-- Menu items injected by JS -->
+    </div>
+
+    <div class="mt-4 border-t pt-4">
+      <div class="flex items-center justify-between text-sm text-gray-700 mb-3">
+        <span>Subtotal</span>
+        <span id="subtotal">$0.00</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="clearBtn" class="flex-1 px-3 py-2 bg-white border rounded-md text-sm text-gray-700 hover:bg-gray-100">Clear Cart</button>
+        <button id="checkoutBtn" class="flex-1 px-3 py-2 bg-amber-500 text-white rounded-md text-sm hover:bg-amber-600">Checkout — $<span id="checkoutTotal">0.00</span></button>
+      </div>
+      <p class="text-xs text-gray-500 mt-2">By placing an order you agree to our terms. For special requests, call us at <strong>+1 (555) 012-3456</strong>.</p>
+    </div>
+  </div>
+
+  <template id="menuItemTpl">
+    <div class="bg-white rounded-md p-3 shadow-sm flex items-start justify-between">
+      <div class="flex items-start gap-3">
+        <img class="w-16 h-16 rounded-md object-cover" src="" alt="">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-medium text-gray-800"></h3>
+            <span class="text-xs text-gray-500"></span>
+          </div>
+          <p class="text-xs text-gray-500 mt-1"></p>
+        </div>
+      </div>
+      <div class="flex flex-col items-end gap-2">
+        <div class="text-sm font-semibold text-gray-800 price">$0.00</div>
+        <div class="flex items-center gap-2">
+          <button class="decrBtn px-2 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">-</button>
+          <div class="qty text-sm w-6 text-center">0</div>
+          <button class="incrBtn px-2 py-1 bg-amber-500 text-white rounded-md text-sm">+</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    // Sample menu data
+    const menu = [
+      { id: 1, name: "Awami Special Biryani", desc: "Fragrant basmati rice with tender marinated meat, aromatic spices.", price: 12.99, img: "https://images.unsplash.com/photo-1604908177522-5a7a1e8f2a9a?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b5b6b6b8a4b7c3c" },
+      { id: 2, name: "Chicken Karahi", desc: "Spicy tomato-based wok style chicken cooked with fresh herbs.", price: 10.49, img: "https://images.unsplash.com/photo-1617191519218-3a1d8b5f2b1a?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2e3f4a5b6c7d8e9f" },
+      { id: 3, name: "Vegetable Samosa (2 pcs)", desc: "Crispy pastry filled with spiced potatoes and peas.", price: 3.50, img: "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=93b6c4f5a8fa2b2e" },
+      { id: 4, name: "Mint Raita", desc: "Cooling yogurt dip with fresh mint and cucumber.", price: 1.99, img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=4f3a1c2b5d6e7a8b" }
+    ];
+
+    // State
+    const cart = {};
+
+    // Elements
+    const menuList = document.getElementById('menuList');
+    const tpl = document.getElementById('menuItemTpl');
+    const subtotalEl = document.getElementById('subtotal');
+    const checkoutTotalEl = document.getElementById('checkoutTotal');
+    const clearBtn = document.getElementById('clearBtn');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    function formatPrice(v){ return v.toLocaleString('en-US',{style:'currency',currency:'USD'}); }
+
+    function renderMenu(){
+      menuList.innerHTML = '';
+      menu.forEach(item => {
+        const node = tpl.content.cloneNode(true);
+        const container = node.querySelector('div');
+        const img = node.querySelector('img');
+        const title = node.querySelector('h3');
+        const tag = node.querySelector('span');
+        const desc = node.querySelector('p');
+        const priceEl = node.querySelector('.price');
+        const qtyEl = node.querySelector('.qty');
+        const incr = node.querySelector('.incrBtn');
+        const decr = node.querySelector('.decrBtn');
+
+        img.src = item.img;
+        img.alt = item.name;
+        title.textContent = item.name;
+        tag.textContent = item.price.toFixed(2);
+        desc.textContent = item.desc;
+        priceEl.textContent = formatPrice(item.price);
+        qtyEl.textContent = cart[item.id] ? cart[item.id] : '0';
+
+        incr.addEventListener('click', () => {
+          cart[item.id] = (cart[item.id] || 0) + 1;
+          qtyEl.textContent = cart[item.id];
+          updateTotals();
+        });
+        decr.addEventListener('click', () => {
+          if(!cart[item.id]) return;
+          cart[item.id] = Math.max(0, cart[item.id] - 1);
+          qtyEl.textContent = cart[item.id];
+          if(cart[item.id] === 0) delete cart[item.id];
+          updateTotals();
+        });
+
+        menuList.appendChild(node);
+      });
+    }
+
+    function updateTotals(){
+      let total = 0;
+      Object.keys(cart).forEach(id => {
+        const item = menu.find(m => m.id == id);
+        if(item) total += item.price * cart[id];
+      });
+      subtotalEl.textContent = formatPrice(total);
+      checkoutTotalEl.textContent = total.toFixed(2);
+      checkoutBtn.setAttribute('aria-label', `Checkout — ${total.toFixed(2)} dollars`);
+    }
+
+    clearBtn.addEventListener('click', () => {
+      for(const k in cart) delete cart[k];
+      renderMenu();
+      updateTotals();
+    });
+
+    checkoutBtn.addEventListener('click', () => {
+      const items = Object.keys(cart).map(id => {
+        const it = menu.find(m => m.id == id);
+        return { id: it.id, name: it.name, qty: cart[id], price: it.price, total: (it.price * cart[id]) };
+      });
+      if(items.length === 0){
+        alert('Your cart is empty. Please add items to order.');
+        return;
+      }
+      // Simulate order submission
+      const order = {
+        restaurant: "Awami Restaurant",
+        items,
+        subtotal: items.reduce((s,i)=>s+i.total,0),
+        eta: "30-45 mins"
+      };
+      // In a real app, send 'order' to server via fetch/XHR.
+      alert('Order placed!\n\n' + JSON.stringify(order, null, 2));
+      for(const k in cart) delete cart[k];
+      renderMenu();
+      updateTotals();
+    });
+
+    // Initial render
+    renderMenu();
+    updateTotals();
+  </script>
+</section>
+</body>
+</html>
